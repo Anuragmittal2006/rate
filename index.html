@@ -1,0 +1,18 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RateBox</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<header><h1>RateBox</h1><a href="admin.html">Admin</a></header>
+<select id="sup" aria-label="Supplier"></select>
+<div class="row"><input id="q" placeholder="Size likho, jaise 215/75"><input id="disc" type="number" placeholder="Disc %" style="width:110px"></div>
+<div id="out"></div>
+<script src="core.js"></script>
+<script>
+let D={};
+fetch('data/suppliers.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d.suppliers;
+sup.innerHTML=Object.entries(D).map(([k,s])=>`<option value="${esc(k)}">${esc(s.name)} (${esc(s.updated)})</option>`).join('')+'<option value="*">Sab suppliers (compare)</option>';show()})
+.catch(()=>out.textContent='Rates load nahi hue. Internet check karke page dobara kholein.');
+function show(){const k=key(q.value),p=+disc.value||0;if(!k){out.innerHTML='<p>Size type karein.</p>';return}
+let L=(sup.value==='*'?Object.values(D):[D[sup.value]]).flatMap(s=>s.items.filter(i=>i.invoice>0&&key(i.size).includes(k)).map(i=>({...i,s:s.name})));
+if(sup.value==='*')L.sort((a,b)=>key(a.size).localeCompare(key(b.size))||a.invoice-b.invoice);
+out.innerHTML=L.map(i=>`<div class="card"><div>${esc(i.size)}<small>${esc(i.s)}</small></div><b>₹${i.invoice}${p?`<small>₹${Math.round(i.invoice*(1-p/100))} after ${p}%</small>`:''}</b></div>`).join('')||'<p>Is size ka rate nahi mila.</p>'}
+q.oninput=disc.oninput=sup.onchange=show;
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script>

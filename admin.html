@@ -1,0 +1,15 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RateBox Admin</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<header><h1>Rate update karein</h1><a href="./">Rates dekhein</a></header>
+<div id="login"><label>GitHub token (sirf ek baar)</label><input id="tok" type="password"><button class="go" id="save">Token save karein</button></div>
+<div id="app" hidden>
+<label>1. Company ki file chunein</label><input id="file" type="file" accept=".xlsx,.xls,.pdf">
+<div id="map" hidden><select id="sheet" aria-label="Sheet"></select>
+<label>2. Kaunsa rate lagana hai?</label><select id="price"></select>
+<label>Product ka naam kis column mein hai</label><select id="name"></select>
+<label>3. Supplier</label><select id="sup"></select><input id="title" placeholder="Supplier ka naam">
+<select id="mode" aria-label="Tarika"><option value="replace">Poori list badal do</option><option value="merge">Sirf file wale items update/add karo</option></select>
+<div id="prev"></div><button class="go" id="pub">Publish karein</button></div>
+<button id="del" hidden>Ye supplier hatayein</button><button id="out">Token hatayein</button></div>
+<p id="msg" role="status"></p>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="core.js"></script><script src="admin.js"></script>
